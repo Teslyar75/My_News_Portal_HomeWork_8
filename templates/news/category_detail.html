@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} - Новинний Портал{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 30px; margin-bottom: 50px;">
+    
+    <!-- Category Header -->
+    <div class="section">
+        <div class="card blue darken-1">
+            <div class="card-content white-text">
+                <div class="row valign-wrapper">
+                    <div class="col s2 center-align">
+                        <i class="material-icons" style="font-size: 5em;">{{ category.icon }}</i>
+                    </div>
+                    <div class="col s10">
+                        <span class="card-title" style="font-size: 2.5em;">{{ category.name }}</span>
+                        <p style="font-size: 1.2em;">{{ category.description }}</p>
+                        <p>
+                            <strong>{{ news_list.count }}</strong> 
+                            {% if news_list.count == 1 %}
+                                новина в цій категорії
+                            {% elif news_list.count < 5 %}
+                                новини в цій категорії
+                            {% else %}
+                                новин у цій категорії
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Breadcrumbs -->
+    <nav class="blue lighten-5" style="padding: 10px 20px;">
+        <div class="nav-wrapper">
+            <div class="col s12">
+                <a href="{% url 'news:index' %}" class="breadcrumb blue-text">Головна</a>
+                <a href="#!" class="breadcrumb blue-text">{{ category.name }}</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- News Cards -->
+    <div class="section">
+        <div class="row">
+            {% for news in news_list %}
+            <div class="col s12 m6 l4">
+                <div class="card hoverable">
+                    <div class="card-image">
+                        <img src="{{ news.image.url }}" alt="{{ news.title }}" style="height: 250px; object-fit: cover;">
+                        <a href="{{ news.get_absolute_url }}" class="btn-floating halfway-fab waves-effect waves-light blue">
+                            <i class="material-icons">arrow_forward</i>
+                        </a>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-title">{{ news.title }}</span>
+                        <p class="grey-text text-darken-1">
+                            <i class="material-icons tiny">person</i> {{ news.author }} | 
+                            <i class="material-icons tiny">schedule</i> {{ news.published_at|date:"d.m.Y" }}
+                        </p>
+                        <p style="margin-top: 10px;">{{ news.short_description }}</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="{{ news.get_absolute_url }}" class="blue-text">
+                            Читати далі <i class="material-icons tiny">arrow_forward</i>
+                        </a>
+                        <span class="grey-text right">
+                            <i class="material-icons tiny">visibility</i> {{ news.views }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col s12">
+                <div class="card-panel center-align grey lighten-3">
+                    <i class="material-icons large grey-text text-darken-2">inbox</i>
+                    <h5 class="grey-text text-darken-2">Новин у цій категорії поки немає</h5>
+                    <p>
+                        <a href="{% url 'news:index' %}" class="btn blue waves-effect waves-light">
+                            <i class="material-icons left">home</i>
+                            Повернутися на головну
+                        </a>
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Back Button -->
+    {% if news_list %}
+    <div class="section center-align">
+        <a href="{% url 'news:index' %}" class="btn-large blue waves-effect waves-light">
+            <i class="material-icons left">arrow_back</i>
+            Повернутися до категорій
+        </a>
+    </div>
+    {% endif %}
+    
+</div>
+{% endblock %}

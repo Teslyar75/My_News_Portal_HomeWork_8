@@ -1,0 +1,28 @@
+{% load static %}
+<header>
+    <nav class="blue darken-2">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="{% url 'news:index' %}" class="brand-logo">
+                    <i class="material-icons left">language</i>
+                    Новинний Портал
+                </a>
+                <a href="#" data-target="mobile-menu" class="sidenav-trigger">
+                    <i class="material-icons">menu</i>
+                </a>
+                <ul class="right hide-on-med-and-down">
+                    <li><a href="{% url 'news:index' %}">
+                        <i class="material-icons left">home</i>Головна
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <ul class="sidenav" id="mobile-menu">
+        <li><a href="{% url 'news:index' %}">
+            <i class="material-icons">home</i>Головна
+        </a></li>
+    </ul>
+</header>

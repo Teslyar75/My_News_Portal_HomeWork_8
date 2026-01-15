@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Головна - Новинний Портал{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 30px; margin-bottom: 50px;">
+    
+    <!-- Hero Section -->
+    <div class="section">
+        <div class="row">
+            <div class="col s12">
+                <div class="card blue darken-1">
+                    <div class="card-content white-text center-align">
+                        <span class="card-title" style="font-size: 2.5em;">
+                            <i class="material-icons large">newspaper</i>
+                        </span>
+                        <h4>Вітаємо у Новинному Порталі!</h4>
+                        <p style="font-size: 1.2em;">Актуальні новини з різних сфер життя</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Featured News -->
+    {% if featured_news %}
+    <div class="section">
+        <h4 class="header">
+            <i class="material-icons left blue-text">star</i>
+            Головні новини
+        </h4>
+        <div class="row">
+            {% for news in featured_news %}
+            <div class="col s12 m6 l4">
+                <div class="card hoverable">
+                    <div class="card-image">
+                        <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                        <span class="card-title" style="background: rgba(0,0,0,0.5); width: 100%; padding: 10px;">
+                            {{ news.title|truncatewords:8 }}
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <p>{{ news.short_description|truncatewords:15 }}</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="{{ news.get_absolute_url }}" class="blue-text">
+                            Читати далі <i class="material-icons tiny">arrow_forward</i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Categories Section -->
+    <div class="section" id="categories">
+        <h4 class="header">
+            <i class="material-icons left blue-text">category</i>
+            Категорії новин
+        </h4>
+        <div class="row">
+            {% for category in categories %}
+            <div class="col s12 m6 l4">
+                <a href="{{ category.get_absolute_url }}" class="category-link">
+                    <div class="card hoverable">
+                        <div class="card-content center-align">
+                            <i class="material-icons large blue-text">{{ category.icon }}</i>
+                            <h5>{{ category.name }}</h5>
+                            <p class="grey-text">{{ category.description|truncatewords:10 }}</p>
+                            <p class="blue-text">
+                                <strong>{{ category.news.count }}</strong> 
+                                {% if category.news.count == 1 %}
+                                    новина
+                                {% elif category.news.count < 5 %}
+                                    новини
+                                {% else %}
+                                    новин
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col s12">
+                <div class="card-panel center-align">
+                    <i class="material-icons large grey-text">inbox</i>
+                    <p class="grey-text">Категорій поки немає</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Recent News -->
+    {% if recent_news %}
+    <div class="section">
+        <h4 class="header">
+            <i class="material-icons left blue-text">schedule</i>
+            Останні новини
+        </h4>
+        <div class="row">
+            {% for news in recent_news %}
+            <div class="col s12 m6">
+                <div class="card horizontal hoverable">
+                    <div class="card-image" style="max-width: 200px;">
+                        <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                    </div>
+                    <div class="card-stacked">
+                        <div class="card-content">
+                            <span class="card-title">{{ news.title|truncatewords:8 }}</span>
+                            <p class="grey-text">
+                                <i class="material-icons tiny">folder</i> {{ news.category.name }} | 
+                                <i class="material-icons tiny">visibility</i> {{ news.views }}
+                            </p>
+                            <p>{{ news.short_description|truncatewords:10 }}</p>
+                        </div>
+                        <div class="card-action">
+                            <a href="{{ news.get_absolute_url }}" class="blue-text">Читати далі</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+</div>
+{% endblock %}

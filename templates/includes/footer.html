@@ -1,0 +1,34 @@
+{% load static %}
+<footer class="page-footer blue darken-2">
+    <div class="container">
+        <div class="row">
+            <div class="col l6 s12">
+                <h5 class="white-text">
+                    <i class="material-icons left">language</i>
+                    Новинний Портал
+                </h5>
+                <p class="grey-text text-lighten-4">
+                    Ваше джерело актуальних новин та подій. Залишайтеся в курсі найважливіших подій разом з нами!
+                </p>
+            </div>
+            <div class="col l4 offset-l2 s12">
+                <h5 class="white-text">Навігація</h5>
+                <ul>
+                    <li><a class="grey-text text-lighten-3" href="{% url 'news:index' %}">
+                        <i class="material-icons tiny">chevron_right</i>Головна сторінка
+                    </a></li>
+                    <li><a class="grey-text text-lighten-3" href="{% url 'news:index' %}#categories">
+                        <i class="material-icons tiny">chevron_right</i>Категорії
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-copyright">
+        <div class="container center-align">
+            <a class="white-text" href="{% url 'news:index' %}" style="font-weight: 500;">
+                © 2026 Новинний Портал - Повернутися на головну
+            </a>
+        </div>
+    </div>
+</footer>

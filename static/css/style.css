@@ -1,0 +1,122 @@
+/* Custom Styles for News Portal */
+
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Category Links */
+.category-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.category-link:hover {
+    color: inherit;
+}
+
+/* Cards hover effect */
+.card.hoverable:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* Card images */
+.card-image img {
+    display: block;
+    object-fit: cover;
+}
+
+/* Hero section animation */
+.card-title {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* News content styling */
+.flow-text {
+    line-height: 1.8;
+    color: #424242;
+}
+
+/* Breadcrumbs styling */
+.breadcrumb {
+    font-size: 1.1em;
+}
+
+.breadcrumb:before {
+    color: #1976d2 !important;
+}
+
+/* Category icon animation */
+.material-icons.large {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .material-icons.large {
+    transform: scale(1.1);
+}
+
+/* Footer fix */
+.page-footer {
+    margin-top: 50px;
+}
+
+/* Responsive images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Custom button styles */
+.btn, .btn-large, .btn-floating {
+    text-transform: none;
+}
+
+/* Card title truncation */
+.card-title {
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+    .brand-logo {
+        font-size: 1.3rem;
+    }
+    
+    h3.header {
+        font-size: 1.8rem;
+    }
+    
+    .card.horizontal {
+        flex-direction: column;
+    }
+    
+    .card.horizontal .card-image {
+        max-width: 100% !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    header, footer, .btn, .btn-large, .card-action {
+        display: none;
+    }
+}
